@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "../styles/surfaces.css" layer(components);
+@import "../styles/hero.css" layer(components);
+@import "../styles/services.css" layer(components);
+@import "../styles/work.css" layer(components);
+@import "../styles/case-study.css" layer(components);
+@import "../styles/stack.css" layer(components);
+@import "../styles/faq.css" layer(components);
+@import "../styles/footer.css" layer(components);
+@import "../styles/brands.css" layer(components);
+
+@theme {
+  --color-paper: #ecebe7;
+  --color-ink: #14122b;
+  --color-cream: #fbf7f2;
+  --color-muted: #5b5870;
+  --color-rule: #e2dfd8;
+  --color-ember: #c2361a;
+  --ease-settle: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+:root {
+  /* Space at the screen edges, and how wide the content may grow */
+  --gutter: clamp(1.25rem, 4vw, 8rem);
+  --container: 90rem;
+}
+
+@layer base {
+  html {
+    /* Every size is in rem, so this scales the whole design up on large
+       screens: 16px on a laptop, about 19px at 1920x1080, 26px at 2560x1440.
+       The height limit keeps each section to one screen. */
+    font-size: max(100%, min(1.111vw, 2.05vh, 26px));
+    /* The design relies on each font's own line height. */
+    line-height: normal;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  a:hover {
+    color: var(--color-ember);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}

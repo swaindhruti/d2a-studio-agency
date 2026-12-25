@@ -1,0 +1,247 @@
+/* Shared surfaces: grain, liquid glass, screen sections, cursor pill. */
+
+/* One noise image for all grain. A repeated SVG leaves hairline gaps between
+   its tiles, which show up as a grid. */
+.page-grain,
+.hero-base-grain {
+  pointer-events: none;
+  background-image: url("/grain.png");
+  background-size: 256px 256px;
+}
+
+.page-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  opacity: 0.05;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* The design's grain image has a flat 27.45% alpha. The file here is opaque to
+   halve its size, so --grain carries the design's opacity and this applies the
+   rest. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/grain.png");
+  background-size: 256px 256px;
+  mix-blend-mode: overlay;
+  opacity: calc(var(--grain) * 0.2745);
+}
+
+.ribs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.06) 22%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(0, 0, 0, 0.1) 78%,
+    rgba(0, 0, 0, 0.3) 96%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  background-size: calc(100% / 56) 100%;
+  background-repeat: repeat-x;
+}
+
+.screen {
+  box-sizing: border-box;
+  min-height: clamp(35rem, 100vh, 68.75rem);
+  min-height: clamp(35rem, 100svh, 68.75rem);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.navlink {
+  color: #fbf7f2;
+}
+.navlink:hover {
+  color: #fff;
+}
+
+/* Liquid glass */
+.lg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -12px 22px -14px rgba(255, 255, 255, 0.35),
+    0 10px 30px -10px rgba(8, 6, 24, 0.4);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.2),
+    box-shadow 0.4s,
+    background 0.4s;
+}
+.lg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.14) 30%,
+    rgba(255, 255, 255, 0.04) 58%,
+    rgba(255, 255, 255, 0.55)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.lg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background:
+    radial-gradient(
+      120% 70% at 22% -12%,
+      rgba(255, 255, 255, 0.42),
+      rgba(255, 255, 255, 0) 55%
+    ),
+    radial-gradient(
+      80% 60% at 92% 125%,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0) 60%
+    );
+  pointer-events: none;
+}
+a.lg:hover,
+button.lg:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -12px 22px -12px rgba(255, 255, 255, 0.45),
+    0 16px 36px -10px rgba(8, 6, 24, 0.5);
+}
+a.lg:active,
+button.lg:active {
+  transform: scale(0.97);
+}
+.lg-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.06) 45%,
+    rgba(255, 255, 255, 0.14)
+  );
+  color: #fff;
+  -webkit-backdrop-filter: blur(22px) saturate(210%) brightness(0.8);
+  backdrop-filter: blur(22px) saturate(210%) brightness(0.8);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.3),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.25),
+    inset -1px 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 -14px 24px -14px rgba(255, 255, 255, 0.5),
+    inset 0 10px 18px -12px rgba(255, 255, 255, 0.35),
+    0 12px 34px -10px rgba(8, 6, 24, 0.35);
+}
+.lg-glass::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.2) 28%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.7)
+  );
+}
+.lg-glass .navlink {
+  text-shadow: 0 1px 8px rgba(14, 10, 36, 0.35);
+}
+.lg-clear {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.05)
+  );
+  color: #fbf7f2;
+}
+.lg-white,
+a.lg-white:hover {
+  background: #fff;
+  color: #14122b;
+}
+.lg-white::after {
+  background: radial-gradient(
+    120% 70% at 22% -12%,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0) 55%
+  );
+}
+.lg-ink,
+a.lg-ink:hover {
+  background: linear-gradient(135deg, #2c2550, #100c24);
+  color: #fbf7f2;
+}
+.lg .navlink {
+  border-radius: 8px;
+  transition: background 0.25s;
+}
+.lg .navlink:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* The dark "Click" pill that replaces the cursor. GSAP moves and scales it. */
+.click-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1.125rem;
+  border-radius: 10px;
+  background: #14122b;
+  color: #fbf7f2;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -10px rgba(20, 18, 43, 0.5);
+  pointer-events: none;
+  transform: scale(0);
+}
+@media (hover: none) {
+  .click-cursor {
+    display: none;
+  }
+}
+
+/* Divider lines that draw in from the left */
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e2dfd8;
+  transform-origin: 0 50%;
+}
+.rule-top {
+  top: 0;
+}
+.rule-bottom {
+  bottom: 0;
+}

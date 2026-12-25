@@ -1,0 +1,105 @@
+.foot {
+  min-height: clamp(35rem, 100vh, 68.75rem);
+  min-height: clamp(35rem, 100svh, 68.75rem);
+  color: #fbf7f2;
+  background-color: #1c1a47;
+}
+
+/* The hero's strips in the footer's colours. GSAP raises them on arrival. */
+.foot-strip {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-inline: -0.5px;
+  overflow: hidden;
+}
+.foot-wave {
+  position: absolute;
+  inset: -14% 0;
+  background-image: linear-gradient(
+    180deg,
+    #1c1a47 0%,
+    #1c1a47 44%,
+    #7a3c6a 60%,
+    #e8605e 74%,
+    #f6a774 86%,
+    #fad2a8 100%
+  );
+  animation: foot-wave 5.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes foot-wave {
+  from {
+    transform: translateY(-6%);
+  }
+  to {
+    transform: translateY(6%);
+  }
+}
+.foot-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.06) 22%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(0, 0, 0, 0.1) 78%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+}
+/* A warm light that drifts along the bottom */
+.foot-glow {
+  position: absolute;
+  left: -10%;
+  bottom: -30%;
+  width: 60%;
+  height: 70%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #fad2a880 0%, #fad2a800 100%);
+  animation: foot-glow 17s ease-in-out infinite alternate;
+}
+@keyframes foot-glow {
+  from {
+    transform: translateX(0) scale(1);
+  }
+  to {
+    transform: translateX(100%) scale(1.2);
+  }
+}
+.foot.is-offscreen :is(.foot-wave, .foot-glow) {
+  animation-play-state: paused;
+}
+
+.foot-word {
+  display: inline-block;
+  /* Hides the word below its line, but not its descenders */
+  clip-path: inset(-0.1em -0.2em -0.12em);
+}
+.foot-word > span {
+  display: inline-block;
+}
+.foot-rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgba(251, 247, 242, 0.18);
+  transform-origin: 0 50%;
+}
+.foot-links a {
+  color: #fbf7f2;
+}
+.foot-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot-wave,
+  .foot-glow {
+    animation: none;
+  }
+}

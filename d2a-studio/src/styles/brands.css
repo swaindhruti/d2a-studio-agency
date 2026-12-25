@@ -1,0 +1,309 @@
+/* The way to the other studio (brands.d2astudio.in): the door in the hero, the
+   navbar link, the footer wordmark, and the curtain that covers the page on
+   the way out. Its strips are orchid, light enough for ink text. */
+.bs-strip,
+.door-wave {
+  --rib: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.1) 22%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(90, 30, 110, 0.06) 78%,
+    rgba(90, 30, 110, 0.2) 100%
+  );
+}
+.bs-strip {
+  background-image:
+    var(--rib), linear-gradient(180deg, #fbe4ee 0%, #f2b6d0 45%, #d08fdc 100%);
+  background-size:
+    100% 100%,
+    100% 260%;
+}
+
+/* Door. The strips behind the edge are as wide as the hero's. */
+.door {
+  --strip: calc(100vw / 56 * 1.035);
+  /* Leaves space beside the text and buttons at the page margin */
+  --edge: calc(1.4 * var(--strip));
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  color: #14122b;
+  pointer-events: none;
+}
+.door:hover {
+  color: #14122b;
+}
+.door-edge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: var(--edge);
+  overflow: hidden;
+  pointer-events: auto;
+}
+.door-strip {
+  position: relative;
+  flex: 1 1 0;
+  margin-inline: -0.5px;
+  overflow: hidden;
+}
+.door-wave {
+  position: absolute;
+  inset: -20% 0;
+  background-image:
+    var(--rib),
+    linear-gradient(
+      180deg,
+      #b765c9 0%,
+      #e79ac6 22%,
+      #f9d9e6 38%,
+      #fbe4ee 52%,
+      #f2b6d0 66%,
+      #c77dd6 80%,
+      #7b3fa0 100%
+    );
+  animation: door-wave 6s ease-in-out infinite alternate;
+}
+@keyframes door-wave {
+  from {
+    transform: translateY(-9%);
+  }
+  to {
+    transform: translateY(9%);
+  }
+}
+.door-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.door-panel {
+  position: absolute;
+  right: calc(var(--edge) - 1px);
+  top: clamp(6.5rem, 17vh, 11rem);
+  display: flex;
+  width: calc(12 * var(--strip));
+  min-width: 17rem;
+  height: min(16rem, 34vh);
+}
+.door-panel .bs-strip {
+  flex: 1 1 0;
+  margin-inline: -0.5px;
+  transform: scaleY(0);
+  transition: transform 0.6s var(--ease-settle);
+  transition-delay: calc(var(--from-edge) * 18ms);
+}
+.door-grain {
+  opacity: 0;
+}
+.door-open {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+}
+.door-line {
+  opacity: 0;
+  transform: translateX(1.5rem);
+  transition:
+    opacity 0.15s,
+    transform 0.6s var(--ease-settle);
+}
+.door:is(:hover, :focus-visible) {
+  .door-panel {
+    pointer-events: auto;
+  }
+  .bs-strip {
+    transform: none;
+  }
+  .door-grain {
+    opacity: calc(var(--grain) * 0.2745);
+    transition: opacity 0.3s 0.4s;
+  }
+  .door-line {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.4s, 0.7s;
+    transition-delay: 0.2s;
+  }
+  .door-line + .door-line {
+    transition-delay: 0.28s;
+  }
+}
+.hero.is-offscreen .door-wave {
+  animation-play-state: paused;
+}
+
+/* Navbar link: three small strips that play when it's hovered */
+.nav-strips {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.75rem;
+}
+.nav-strips span {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #fbe4ee, #f2b6d0);
+  transform: scaleY(var(--h));
+  transform-origin: 50% 100%;
+}
+.navlink:is(:hover, :focus-visible) .nav-strips span {
+  animation: nav-strip 0.45s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.17s);
+}
+@keyframes nav-strip {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Footer wordmark */
+.wm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.6vh, 1.25rem);
+  margin-top: auto;
+  padding-top: clamp(1rem, 4vh, 5rem);
+  color: #fbf7f2;
+}
+.wm:hover {
+  color: #fbf7f2;
+}
+.wm:focus-visible {
+  outline-offset: -6px;
+}
+.wm-ask {
+  padding-inline: var(--gutter);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.wm-visit {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
+.wordmark {
+  display: block;
+  width: 100%;
+  font-size: clamp(3rem, min(16.5vw, 24vh), 15.625rem);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+}
+.wm-name {
+  display: inline-block;
+  transition: transform 0.7s var(--ease-settle);
+}
+.wm-roll {
+  position: relative;
+  display: inline-block;
+}
+.wm-first {
+  display: inline-block;
+}
+/* Hides the letters above and below, but lets a wider word stick out */
+.wm-first,
+.wm-roll {
+  clip-path: inset(0 -1em);
+}
+.wm-letter {
+  display: inline-block;
+}
+.wm-theirs {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.wm-letter > span {
+  display: inline-block;
+  transition: transform 0.7s var(--ease-settle);
+  transition-delay: calc(var(--i) * 35ms);
+}
+.wm-theirs .wm-letter > span {
+  transform: translateY(115%);
+}
+.wm:is(:hover, :focus-visible) {
+  .wm-ours .wm-letter > span {
+    transform: translateY(-115%);
+  }
+  .wm-theirs .wm-letter > span {
+    transform: none;
+  }
+  /* "Brands" is wider than "Studio", so keep the pair centred */
+  .wm-name {
+    transform: translateX(-0.12em);
+  }
+}
+
+/* Curtain. GSAP raises the strips (lib/curtain.ts). */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  overflow: hidden;
+}
+.curtain .bs-strip {
+  flex: 1 1 0;
+  margin-inline: -0.5px;
+  transform: translateY(101%);
+}
+.curtain-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  overflow: hidden;
+  padding-block: 0.1em;
+  transform: translateY(-50%);
+  font-size: clamp(3.5rem, 11vw, 13.125rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  color: #14122b;
+}
+.curtain-line span {
+  display: inline-block;
+  transform: translateY(115%);
+}
+
+@media (max-width: 1023px), (max-height: 619px) {
+  .door {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-wave,
+  .navlink:is(:hover, :focus-visible) .nav-strips span {
+    animation: none;
+  }
+  .door-panel .bs-strip,
+  .door-line,
+  .wm-name,
+  .wm-letter > span {
+    transition: none;
+  }
+}
