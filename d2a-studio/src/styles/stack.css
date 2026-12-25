@@ -53,21 +53,112 @@
     transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1);
   pointer-events: none;
 }
+
+/* Bricks: strips in the colour of the technology's family. They cover the name
+   while GSAP moves them (lib/stack-wall.ts) and sit behind it on hover. */
+.tw {
+  isolation: isolate;
+}
+.tw-brick {
+  position: absolute;
+  inset: -0.1em -0.22em;
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+}
+.tw-brick > span {
+  flex: 1 1 0;
+  margin-inline: -0.5px;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.06) 22%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(0, 0, 0, 0.1) 78%,
+      rgba(0, 0, 0, 0.26) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--light) 0%,
+      var(--mid) 38%,
+      var(--deep) 100%
+    );
+  background-size:
+    100% 100%,
+    100% 160%;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.tw:not(.is-busy) .tw-brick {
+  z-index: -1;
+}
+.tw:not(.is-busy) .tw-brick > span {
+  transition: transform 0.45s var(--ease-settle);
+}
+[data-family="language"] {
+  --light: #f6a774;
+  --mid: #c2433f;
+  --deep: #3a1d4f;
+}
+[data-family="data"] {
+  --light: #9cc8f5;
+  --mid: #3a62c4;
+  --deep: #0e1838;
+}
+[data-family="ai"] {
+  --light: #f2b6d0;
+  --mid: #9a48b4;
+  --deep: #2a1248;
+}
+[data-family="systems"] {
+  --light: #9fe0d2;
+  --mid: #1c7a7a;
+  --deep: #0b2e35;
+}
+[data-family="interface"] {
+  --light: #f9c25a;
+  --mid: #c2571a;
+  --deep: #4a1d22;
+}
+[data-family="platform"] {
+  --light: #b9b4f5;
+  --mid: #5a4fc0;
+  --deep: #17143f;
+}
+
 @media (hover: hover) {
   .tw-cloud:has(.tw:hover) .tw:not(:hover) {
     color: #c9c6d2;
   }
   .tw-cloud .tw:hover {
-    color: #14122b;
+    color: #fbf7f2;
   }
   .tw:hover .tw-cat {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, -0.7rem);
+  }
+  .tw:not(.is-busy):hover .tw-brick > span {
+    transform: none;
+  }
+  /* The rest of its family stays lit, on a thin line of the same colour */
+  .tw-cloud:has([data-family="language"]:hover) [data-family="language"]:not(:hover),
+  .tw-cloud:has([data-family="data"]:hover) [data-family="data"]:not(:hover),
+  .tw-cloud:has([data-family="ai"]:hover) [data-family="ai"]:not(:hover),
+  .tw-cloud:has([data-family="systems"]:hover) [data-family="systems"]:not(:hover),
+  .tw-cloud:has([data-family="interface"]:hover) [data-family="interface"]:not(:hover),
+  .tw-cloud:has([data-family="platform"]:hover) [data-family="platform"]:not(:hover) {
+    color: #14122b;
+
+    &:not(.is-busy) .tw-brick > span {
+      transform: scaleY(0.07);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .tw,
-  .tw-cat {
+  .tw-cat,
+  .tw:not(.is-busy) .tw-brick > span {
     transition: none;
   }
 }
