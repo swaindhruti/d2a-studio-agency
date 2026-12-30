@@ -1,51 +1,224 @@
+/* Services: a statement, then one full screen per service. Each screen sticks
+   to the top while the next one slides over it. */
 .sv {
   position: relative;
 }
-.sv-screen {
+.sv-intro {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 3vh, 2.5rem);
+  align-items: center;
+  justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding-block: clamp(2.5rem, 6vh, 5rem) clamp(1rem, 3vh, 2.25rem);
+  padding: 6rem var(--gutter);
+  background: var(--base);
+  --base: var(--color-paper);
+  --p1: #e8605e;
+  --p2: #f6a774;
+  --p4: #e5b9cf;
+}
+.sv-statement {
+  font-size: clamp(2.75rem, min(9.4vw, 17vh), 11rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-align: center;
 }
 
-/* The section stays put while lib/step-scroll.ts moves through the services.
-   The extra height only gives scrolling somewhere to happen. Keep this query
-   in step with MEDIA.pinned in lib/gsap.ts. */
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 821px) and (min-height: 620px) {
-  .sv {
-    height: calc(100vh + 6 * 60vh);
-    height: calc(100svh + 6 * 60svh);
-  }
-  .sv-screen {
+/* A row of strips. Whole-pixel widths and the same centre line keep two rows on
+   top of each other in step at any window size. */
+.sv-strips {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sv-strips > span {
+  flex: 1 0 0;
+  flex: 0 0 calc(round(up, 100% / var(--strips), 1px) + 1px);
+  /* Overlap by a hair, so nothing shows between strips */
+  margin-inline: -0.5px;
+  background: var(--base);
+}
+.sv-panel .sv-strips > span {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.03) 22%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(0, 0, 0, 0.05) 78%,
+      rgba(0, 0, 0, 0.15) 100%
+    ),
+    color-mix(in srgb, var(--side) var(--t), var(--base));
+}
+.sv-back {
+  inset: 0;
+}
+/* The top of a screen, which runs ahead of it (lib/service-panels.ts) */
+.sv-edge {
+  inset: auto 0 100%;
+  height: clamp(14rem, 56vh, 40rem);
+  /* Overlaps by a pixel, so no line shows in between */
+  margin-bottom: -1px;
+}
+/* Rising strips are lit from the top, in the colours of what's coming */
+.sv-edge > span {
+  position: relative;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.sv-edge > span::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--tip);
+  background: linear-gradient(
+    180deg,
+    var(--p2) 0%,
+    var(--p1) 22%,
+    var(--p4) 52%,
+    transparent 100%
+  );
+}
+
+.sv-panels {
+  position: relative;
+}
+.sv-panel {
+  position: relative;
+  color: #fbf7f2;
+  background: var(--base);
+}
+.sv-face {
+  position: relative;
+  overflow: hidden;
+}
+.sv-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 8vh, 5rem) var(--gutter);
+}
+.sv-shade {
+  position: absolute;
+  inset: 0;
+  background: #07060f;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* One that is taller than the window (--h, set by lib/service-panels.ts)
+   scrolls to its end before it sticks, so nothing on it is ever covered
+   unread. With reduced motion, the screens simply follow each other. */
+@media (prefers-reduced-motion: no-preference) {
+  .overlap > .hero,
+  .sv-intro,
+  .sv-panel {
     position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
+    top: min(0px, 100vh - var(--h, 0px));
+    top: min(0px, 100svh - var(--h, 0px));
+  }
+  /* A panel rests for a moment before the next one starts to cover it */
+  .contents + .contents > .sv-mark {
+    margin-top: 28vh;
+    margin-top: 28svh;
+  }
+  /* One more screen, for the next section to slide over the last panel */
+  .sv-panels::after {
+    content: "";
+    display: block;
+    height: 128vh;
+  }
+  /* Completely covered, so there's no need to draw it. Still there for the
+     keyboard, unlike with visibility or display. */
+  .is-covered {
+    opacity: 0;
   }
 }
 
-/* The sculpture: a full-width row of bars with a line drawing on top */
+/* Each service's colours: the deep ones behind the text, and five for its
+   picture. Cream text needs at least 4.5:1 on --base and --side. */
+.sv-panel {
+  --base: #1c1a47;
+  --side: #5a2458;
+  --p1: #e8605e;
+  --p2: #f6a774;
+  --p3: #e8695f;
+  --p4: #8d4a86;
+  --p5: #4c74bd;
+}
+[data-service="mobile-app-development"] {
+  --base: #47123f;
+  --side: #8a2348;
+  --p1: #ff8fb0;
+  --p2: #ffd0a6;
+  --p3: #ff7f7a;
+  --p4: #c04a9c;
+  --p5: #7d5be0;
+}
+[data-service="backend-development"] {
+  --base: #07333b;
+  --side: #125064;
+  --p1: #8ff0d0;
+  --p2: #e6f7b8;
+  --p3: #4fc7c2;
+  --p4: #2a86b8;
+  --p5: #4f6fe0;
+}
+[data-service="ai-agent-development"] {
+  --base: #4d1714;
+  --side: #87320f;
+  --p1: #ffb14a;
+  --p2: #ffe6a0;
+  --p3: #ff8a4c;
+  --p4: #e8505a;
+  --p5: #b63c8e;
+}
+[data-service="dashboard-development"] {
+  --base: #0e2a63;
+  --side: #1a4a94;
+  --p1: #ffd9a8;
+  --p2: #bfe6ff;
+  --p3: #7fbcf5;
+  --p4: #6d86ec;
+  --p5: #9a6fe0;
+}
+[data-service="business-automation"] {
+  --base: #123a28;
+  --side: #33551a;
+  --p1: #f7e27a;
+  --p2: #fff3bd;
+  --p3: #b4dc6a;
+  --p4: #4fb27c;
+  --p5: #2f8fa0;
+}
+
+/* The picture: a row of bars with a line drawing on top */
 .sv-stage {
   position: relative;
-  flex: 1 1 0;
-  min-height: 10rem;
+  order: 1;
   display: flex;
-}
-.sv-col {
-  flex: 1 1 0;
-  min-width: 0;
-  /* Overlap by a hair so no gaps show between bars */
-  margin-inline: -0.25px;
+  height: min(62vh, 44rem);
+  /* The line runs on to the edge of the screen */
+  margin-right: calc(var(--gutter) * -1);
 }
 /* GSAP sets the real position. This is the flat line shown before it runs. */
 .sv-bar {
+  flex: 1 1 0;
+  min-width: 0;
   height: 100%;
+  /* Overlap by a hair so no gaps show between bars */
+  margin-inline: -0.25px;
   transform-origin: 50% 0;
   transform: translateY(50%) scaleY(0.006);
-  will-change: transform;
 }
 .sv-wave {
   height: 100%;
@@ -61,145 +234,114 @@
     ),
     linear-gradient(
       180deg,
-      #e8605e 0%,
-      #e8605e 8%,
-      #f6a774 27%,
-      #e8695f 39%,
-      #7a3c6a 52%,
-      #1c1a47 66%,
-      #1c1a47 76%,
-      #3c64a6 100%
+      var(--p1) 0%,
+      var(--p2) 26%,
+      var(--p3) 44%,
+      var(--p4) 66%,
+      var(--p5) 100%
     );
   background-size:
     100% 100%,
     100% 125%;
 }
-.sv-drawings {
+.sv-drawing {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  pointer-events: none;
-}
-.sv-drawing {
-  opacity: 0;
 }
 
-/* Text for the current service. All six share one grid cell. */
-.sv-text {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
-  gap: clamp(2rem, 5vw, 6rem);
-  align-items: end;
-  width: 100%;
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-.sv-stack {
-  display: grid;
-  align-items: end;
-}
-.sv-detail {
-  grid-area: 1 / 1;
-}
-.sv-detail:not(:first-child) {
-  visibility: hidden;
-}
 .sv-name {
-  overflow: hidden;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-  font-size: clamp(2rem, min(5vw, 7.4vh), 5rem);
+  font-size: clamp(3.25rem, min(6.6vw, 13vh), 7.5rem);
   font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  line-height: 1;
+  letter-spacing: -0.055em;
   white-space: nowrap;
 }
-.sv-name-in {
-  display: inline-block;
+.sv-desc {
+  max-width: 32rem;
+  margin-top: clamp(1rem, 2.6vh, 1.75rem);
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
 .sv-items {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(1.25rem, 2vw, 2.5rem);
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
 }
-.sv-item {
-  padding: 0.7rem 0;
-  border-top: 1px solid #d6d4ce;
-  font-size: 1rem;
+.sv-items li {
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(251, 247, 242, 0.24);
   line-height: 1.35;
 }
-
-/* Service names, each with a line that fills as its turn passes */
-.sv-tabs {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(0.5rem, 1vw, 1.25rem);
-  width: 100%;
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-.sv-tab {
+.sv-actions {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.6rem;
-  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: clamp(1.25rem, 4vh, 2.25rem);
+}
+/* Blurring what's behind a solid button costs a lot while scrolling */
+.sv-panel .lg {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sv-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.125rem;
+  padding: 0 1.375rem;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.sv-more,
+.sv-more:hover {
+  color: #fbf7f2;
+}
+.sv-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
   min-height: 2.75rem;
   font-size: 0.9375rem;
-  text-align: left;
-  color: #5b5870;
-  transition: color 0.3s;
+  text-decoration: underline;
+  text-decoration-color: rgba(251, 247, 242, 0.5);
+  text-underline-offset: 0.3em;
 }
-.sv-tab:hover,
-.sv-tab[aria-current] {
-  color: #14122b;
-}
-.sv-track {
-  display: block;
-  height: 2px;
-  overflow: hidden;
-  background: #d6d4ce;
-}
-.sv-fill {
-  display: block;
-  height: 100%;
-  background: #14122b;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
+.sv-more:hover {
+  text-decoration-color: currentColor;
 }
 
-@media (max-width: 1100px) {
-  .sv-text {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 1.25rem;
+@media (max-width: 820px) {
+  .sv-in {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    padding: 2.5rem var(--gutter) 1.75rem;
+  }
+  .sv-stage {
+    order: 0;
+    height: auto;
+    min-height: 9rem;
+    margin-inline: calc(var(--gutter) * -1);
+    align-self: stretch;
+  }
+  .sv-bar {
+    height: auto;
+  }
+  .sv-desc {
+    font-size: 1rem;
+    line-height: 1.5;
   }
   .sv-items {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .sv-item {
-    padding: 0.45rem 0;
-  }
-  .sv-cta {
-    grid-column: 1 / -1;
-  }
-}
-@media (max-width: 820px) {
-  .sv-text {
-    grid-template-columns: 1fr;
-  }
-  .sv-stack {
-    align-items: start;
-  }
-  .sv-tab-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .sv-items li {
+    padding: 0.5rem 0;
+    font-size: 0.9375rem;
   }
 }

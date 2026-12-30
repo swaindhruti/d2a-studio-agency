@@ -34,20 +34,3 @@ export function PointerIcon({ size }: IconProps) {
     </svg>
   );
 }
-
-export function PlayIcon({ size }: IconProps) {
-  return (
-    <svg width={rem(size)} height={rem(size)} {...solid}>
-      <path d="M7 4.5v15l13-7.5z" />
-    </svg>
-  );
-}
-
-export function PauseIcon({ size }: IconProps) {
-  return (
-    <svg width={rem(size)} height={rem(size)} {...solid}>
-      <rect x="6" y="4.5" width="4" height="15" rx="1" />
-      <rect x="14" y="4.5" width="4" height="15" rx="1" />
-    </svg>
-  );
-}

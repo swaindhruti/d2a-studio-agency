@@ -29,7 +29,8 @@ export function HeroMotion({ children }: { children: ReactNode }) {
       const onScreen = ScrollTrigger.create({
         trigger: el,
         start: "top bottom",
-        end: "bottom top",
+        // Rests as soon as the page starts to slide over it
+        end: "bottom 88%",
         onToggle: pauseOffscreen,
         onRefresh: pauseOffscreen,
       });
@@ -120,7 +121,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
     <header
       ref={hero}
       id="top"
-      className="hero relative flex flex-col overflow-hidden"
+      className="hero flex flex-col overflow-hidden"
     >
       {children}
     </header>

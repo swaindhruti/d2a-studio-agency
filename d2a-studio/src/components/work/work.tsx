@@ -1,11 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { CaseStudyModal } from "@/components/case-study/case-study-modal";
 import { CursorArea } from "@/components/ui/cursor-area";
-import { Section } from "@/components/ui/section";
+import { Statement } from "@/components/ui/statement";
+import { Strips } from "@/components/ui/strips";
+import {
+  ProjectScreen,
+  ProjectStrips,
+} from "@/components/work/project-screen";
 import {
   type Project,
   projectHref,
@@ -13,30 +17,19 @@ import {
   slugFromPath,
 } from "@/content/projects";
 import { work } from "@/content/site";
+import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { isPlainClick } from "@/lib/is-plain-click";
-
-const ROW_STRIPS = 44;
-
-/** Cover the row for a moment when it first appears (lib/entrances.ts). */
-function RowStrips({ palette }: { palette: Project["palette"] }) {
-  const { top, warm, mid, base, cool } = palette;
-  return (
-    <span className="live-strips" aria-hidden="true">
-      {Array.from({ length: ROW_STRIPS }, (_, i) => (
-        <span
-          key={i}
-          style={{
-            backgroundImage: `var(--rib), linear-gradient(180deg, ${top}, ${warm} 28%, ${top} 42%, ${mid} 58%, ${base} 76%, ${cool})`,
-            backgroundPosition: `0 0, 0 ${(50 + Math.sin(i * 1.7) * 20 + Math.sin(i * 0.37) * 16).toFixed(1)}%`,
-          }}
-        />
-      ))}
-    </span>
-  );
-}
+import {
+  createProjectCurtain,
+  type ProjectCurtain,
+} from "@/lib/project-curtain";
+import { loadCover } from "@/lib/project-images";
+import { moveProjects, STAGE_MEDIA, stageScroll } from "@/lib/project-stage";
 
 /**
- * Selected work. A click opens the case study over this page and changes the
+ * Selected work: a statement, then one full screen per project
+ * (lib/project-stage.ts). With reduced motion or without JavaScript they
+ * simply follow each other. A click opens the case study over this page and changes the
  * URL to the project's own route, so reloading or sharing it opens the full
  * page. (Next.js intercepting routes don't work with a static export.)
  */
@@ -46,8 +39,19 @@ export function Work() {
   const [shown, setShown] = useState<string | null>(null);
   if (urlSlug && urlSlug !== shown) setShown(urlSlug);
 
-  const row = useRef<HTMLAnchorElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const link = useRef<HTMLAnchorElement>(null);
   const leaving = useRef(false);
+  const curtain = useRef<ProjectCurtain | null>(null);
+  const opening = useRef(false);
+
+  useGSAP(
+    () => {
+      const el = section.current;
+      if (el) gsap.matchMedia().add(STAGE_MEDIA, () => moveProjects(el));
+    },
+    { scope: section },
+  );
 
   // The URL moved, so any pending Back has happened
   useEffect(() => {
@@ -61,45 +65,76 @@ export function Work() {
     window.history.back();
   };
 
+  /** Covers the screen from height `y` outwards, then opens the case study. */
+  const open = async (project: Project, from: HTMLAnchorElement, y: number) => {
+    if (opening.current) return;
+    opening.current = true;
+    link.current = from;
+
+    curtain.current = null;
+    if (!prefersReducedMotion()) {
+      const cover = loadCover(project.slug);
+      const strips = createProjectCurtain(project.palette);
+      await strips.cover(document.body, y);
+      await cover;
+      curtain.current = strips;
+    }
+    window.history.pushState(null, "", projectHref(project.slug));
+    opening.current = false;
+  };
+
   return (
     <>
-      <Section id="work" heading={work.heading}>
-        <CursorArea className="live-list">
-          <span className="rule rule-top" aria-hidden="true" />
-          {projects.map((project) => (
-            <Link
-              key={project.slug}
-              href={projectHref(project.slug)}
-              prefetch={false}
-              className="live-row"
-              aria-haspopup="dialog"
-              onClick={(event) => {
-                if (!isPlainClick(event)) return;
-                event.preventDefault();
-                row.current = event.currentTarget;
-                window.history.pushState(null, "", projectHref(project.slug));
-              }}
-            >
-              <span className="live-name">
-                <span className="live-name-in">{project.name}</span>
-              </span>
-              <span className="live-desc">{project.line}</span>
-              <span className="rule rule-bottom" aria-hidden="true" />
-              <RowStrips palette={project.palette} />
-            </Link>
-          ))}
-        </CursorArea>
-      </Section>
+      <section
+        ref={section}
+        id="work"
+        className="wk"
+        style={{ "--scroll": stageScroll(projects.length) } as CSSProperties}
+      >
+        <Strips className="sv-edge" />
+        <div className="wk-track">
+          <CursorArea className="wk-stage">
+            <div className="wk-statement">
+              <Statement text={work.heading} />
+            </div>
+            {projects.map((project) => {
+              const load = () => void loadCover(project.slug);
+              return (
+                <ProjectScreen
+                  key={project.slug}
+                  project={project}
+                  onClick={(event) => {
+                    if (!isPlainClick(event)) return;
+                    event.preventDefault();
+                    const el = event.currentTarget;
+                    const { top, height } = el.getBoundingClientRect();
+                    // Enter on the keyboard has no position of its own
+                    const y = event.detail ? event.clientY : top + height / 2;
+                    void open(project, el, y);
+                  }}
+                  onPointerEnter={load}
+                  onPointerDown={load}
+                  onFocus={load}
+                />
+              );
+            })}
+            {projects.map(({ slug, palette }) => (
+              <ProjectStrips key={slug} palette={palette} />
+            ))}
+          </CursorArea>
+        </div>
+      </section>
 
       {shown && (
         <CaseStudyModal
           slug={shown}
           closing={!urlSlug}
-          row={row}
+          curtain={curtain}
           onRequestClose={requestClose}
           onClosed={() => {
             setShown(null);
-            row.current?.focus({ preventScroll: true });
+            curtain.current = null;
+            link.current?.focus({ preventScroll: true });
           }}
         />
       )}

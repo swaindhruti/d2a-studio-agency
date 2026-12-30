@@ -29,9 +29,6 @@ export const MEDIA = {
   motion: "(prefers-reduced-motion: no-preference)",
   reduced: "(prefers-reduced-motion: reduce)",
   hover: "(hover: hover)",
-  /** Where services stay put while scrolling. Same query as services.css. */
-  pinned:
-    "(prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 821px) and (min-height: 620px)",
 } as const;
 
 export const prefersReducedMotion = () =>

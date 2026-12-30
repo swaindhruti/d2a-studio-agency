@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { FooterBackdrop } from "@/components/footer/footer-backdrop";
+import { FooterBackdrop, FooterEdge } from "@/components/footer/footer-backdrop";
 import { Wordmark } from "@/components/footer/wordmark";
 import { PhoneIcon } from "@/components/ui/icons";
 import { footer, type FooterColumn, site } from "@/content/site";
@@ -17,6 +17,16 @@ function Column({ title, links }: FooterColumn) {
           <span key={link.label}>{link.label}</span>
         ),
       )}
+    </div>
+  );
+}
+
+/** On the home page it slides over the questions, behind its own strips. */
+export function RisingFooter() {
+  return (
+    <div className="foot-rising">
+      <FooterEdge />
+      <Footer />
     </div>
   );
 }
@@ -48,7 +58,7 @@ export function Footer() {
           </div>
           <div className="foot-soft">
             <a
-              href="#contact"
+              href={site.bookHref}
               className="lg lg-white inline-flex min-h-[3.25rem] items-center gap-2.5 rounded-[10px] px-[1.375rem] text-[0.9375rem] font-medium"
             >
               <PhoneIcon size={16} />

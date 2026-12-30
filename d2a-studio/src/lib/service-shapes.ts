@@ -4,7 +4,7 @@
  * x = 0 in the middle, so they line up with the SVG drawings on top.
  */
 export const UNITS = { width: 180, height: 100 } as const;
-export const BAR_COUNT = 96;
+export const BAR_COUNT = 60;
 /** Which service has the bars moving like a voice */
 export const VOICE = 3;
 

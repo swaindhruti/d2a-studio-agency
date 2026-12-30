@@ -97,7 +97,7 @@ export function playIntro(hero: HTMLElement, onReady: () => void) {
   };
   const drop = { opacity: 0, y: -14 };
   const dropped = { opacity: 1, y: 0, duration: 0.8, ease: EASE.settle };
-  const lineUp = { yPercent: 110, y: 0 };
+  const lineUp = { yPercent: 135, y: 0 };
   const lineIn = { yPercent: 0, y: 0, duration: 1.05, ease: EASE.line };
 
   const tl = gsap.timeline({ onComplete: finish });

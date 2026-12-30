@@ -2,18 +2,29 @@
 
 export const site = {
   name: "D2A Studio",
-  title: "D2A Studio — Software studio",
+  title: "D2A Studio — Web, app and AI agent development in India",
+  /** Under the title in search results: at most about 155 characters */
   description:
-    "Backends, AI agents and apps for founders who need it live — not just on a roadmap.",
+    "A software studio in India that builds web apps, mobile apps, backends and AI agents for founders. Written scope and a fixed quote before work starts.",
+  email: "business@d2astudio.in",
+  /** The studio's own pages elsewhere, which confirm to search engines who it is */
+  profiles: [
+    "https://instagram.com/d2astudio.in",
+    "https://www.linkedin.com/company/d2a-studio/",
+  ],
   /** NEXT_PUBLIC_SITE_URL overrides this, e.g. for a preview deployment. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://d2astudio.in",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://agency.d2astudio.in",
   bookLabel: "Book a call",
+  /** Where "Book a call" and "Discuss your project" go. An email for now. */
+  bookHref: `mailto:business@d2astudio.in?subject=${encodeURIComponent("Let's talk about a project")}`,
+  /** Opens a WhatsApp chat with the message already written */
+  whatsappHref: `https://wa.me/917749977352?text=${encodeURIComponent("Hi D2A Studio, I'd like to talk about a project.")}`,
 } as const;
 
 /** The agency's other site, for brands and creators. */
 export const brands = {
   name: "D2A Brands",
-  url: "https://brands.d2astudio.in",
+  url: "https://d2astudio.in",
   navLabel: "Brands",
   doorLabel: "Brands & creators",
   question: "Brand or creator? We have a studio just for you.",
@@ -40,11 +51,11 @@ export const hero = {
 
 export const services = {
   heading: "Your command. Our agents. We build it all.",
-  itemsLabel: "What we can build",
   cta: "Discuss your project",
   list: [
     {
       name: "Web apps",
+      slug: "web-app-development",
       description:
         "Fast websites and web products that are easy to find on Google and simple for your team to update.",
       items: [
@@ -56,6 +67,7 @@ export const services = {
     },
     {
       name: "Mobile apps",
+      slug: "mobile-app-development",
       description:
         "One app for iPhone and Android, built once and kept in sync — from first prototype to store launch.",
       items: [
@@ -67,6 +79,7 @@ export const services = {
     },
     {
       name: "Backends",
+      slug: "backend-development",
       description:
         "The engine behind your product, built to stay fast and reliable as more customers arrive.",
       items: [
@@ -78,6 +91,7 @@ export const services = {
     },
     {
       name: "AI agents",
+      slug: "ai-agent-development",
       description:
         "Assistants that answer, act and follow up — trained on your own knowledge and working inside the tools you already use.",
       items: [
@@ -89,6 +103,7 @@ export const services = {
     },
     {
       name: "Dashboards",
+      slug: "dashboard-development",
       description:
         "Your numbers in one place, updated live, so decisions do not wait for a spreadsheet.",
       items: [
@@ -100,6 +115,7 @@ export const services = {
     },
     {
       name: "Automations",
+      slug: "business-automation",
       description:
         "Hand off the repetitive work so your team can focus on customers.",
       items: [
@@ -112,67 +128,24 @@ export const services = {
   ],
 } as const;
 
+export const serviceHref = (slug: string) => `/services/${slug}`;
+
 export const work = {
   heading: "Selected work. Live in production.",
+  open: "View project",
 } as const;
 
 export const caseStudy = {
   back: "All work",
   next: "Next project",
   tryLive: "Try it live",
-  videoPlaceholder:
-    "Product video · replace with a full-screen screen recording",
   client: "Client",
   services: "What we did",
   stack: "Built with",
-  timeline: "Timeline",
-  problem: "The problem",
+  live: "Live at",
+  idea: "The idea",
   built: "What we built",
 } as const;
-
-export type Tech = {
-  name: string;
-  category: string;
-  size: "xs" | "s" | "m" | "l" | "xl";
-};
-
-export const stackHeading = "Built on the stack you already trust.";
-
-export const stack: Tech[] = [
-  { name: "Go", category: "Language", size: "xl" },
-  { name: "Redis", category: "Database", size: "s" },
-  { name: "TypeScript", category: "Language", size: "m" },
-  { name: "MCP", category: "AI & RAG", size: "xs" },
-  { name: "Kafka", category: "Distributed systems", size: "xl" },
-  { name: "Expo", category: "Mobile", size: "xs" },
-  { name: "React", category: "Frontend", size: "m" },
-  { name: "gRPC", category: "APIs", size: "l" },
-  { name: "Qdrant", category: "AI & RAG", size: "s" },
-  { name: "Python", category: "Language", size: "m" },
-  { name: "WebSockets", category: "Realtime", size: "xs" },
-  { name: "Next.js", category: "Frontend", size: "xl" },
-  { name: "Terraform", category: "Cloud & ops", size: "s" },
-  { name: "NATS", category: "Distributed systems", size: "m" },
-  { name: "PostgreSQL", category: "Database", size: "l" },
-  { name: "Embeddings", category: "AI & RAG", size: "xs" },
-  { name: "Docker", category: "Cloud & ops", size: "m" },
-  { name: "React Native", category: "Mobile", size: "s" },
-  { name: "LLM APIs", category: "AI & RAG", size: "l" },
-  { name: "GraphQL", category: "APIs", size: "xs" },
-  { name: "AWS", category: "Cloud", size: "m" },
-  { name: "Protocol Buffers", category: "APIs", size: "s" },
-  { name: "Kubernetes", category: "Cloud & ops", size: "xl" },
-  { name: "Tailwind CSS", category: "Styling", size: "xs" },
-  { name: "pgvector", category: "AI & RAG", size: "m" },
-  { name: "MongoDB", category: "Database", size: "s" },
-  { name: "Temporal", category: "Distributed systems", size: "l" },
-  { name: "JavaScript", category: "Language", size: "xs" },
-  { name: "Node.js", category: "Backend", size: "m" },
-  { name: "OpenTelemetry", category: "Observability", size: "s" },
-  { name: "RabbitMQ", category: "Distributed systems", size: "m" },
-  { name: "GitHub Actions", category: "CI/CD", size: "xs" },
-  { name: "Supabase", category: "Backend", size: "l" },
-];
 
 type FaqItem = {
   question: string;
@@ -181,13 +154,18 @@ type FaqItem = {
   brandsLink?: boolean;
 };
 
-export const faq: { heading: [string, string]; items: FaqItem[] } = {
-  heading: ["Things clients", "usually ask"],
+export const faq: { heading: string; items: FaqItem[] } = {
+  heading: "Things clients usually ask",
   items: [
     {
       question: "How much will my project cost?",
       answer:
         "Every project is quoted on its own scope. Tell us what you need and you'll get a written scope, a timeline and a fixed quote before any work starts.",
+    },
+    {
+      question: "Can I hire you like a freelancer?",
+      answer:
+        "Yes. D2A Studio is a software studio in India, and you can hire us for a single project: a web app, a mobile app, a backend or an AI agent. You get a written scope, a fixed quote and weekly updates.",
     },
     {
       question: "How long does a project take?",
@@ -197,7 +175,7 @@ export const faq: { heading: [string, string]; items: FaqItem[] } = {
     {
       question: "Who owns the code and designs?",
       answer:
-        "You do. The code, designs, accounts and data are yours from day one, with no lock-in.",
+        "You do. Once the project is paid for, the code, designs, accounts and data are all yours, with no lock-in.",
     },
     {
       question: "How will I know how things are going?",
@@ -218,7 +196,7 @@ export const faq: { heading: [string, string]; items: FaqItem[] } = {
     {
       question: "What happens after launch?",
       answer:
-        "You get plain-English guides, a walkthrough session and [x weeks] of support. Ongoing support is available if you want it.",
+        "You get plain-English guides, a walkthrough session and a period of support, which is set out in your quote. Ongoing support is available if you want it.",
     },
     {
       question: "Will you sign an NDA?",
@@ -245,18 +223,16 @@ export const footer: {
   nav: [
     {
       title: "Services",
-      links: [
-        { label: "Backend & APIs", href: "#services" },
-        { label: "AI agents", href: "#services" },
-        { label: "Web apps", href: "#services" },
-        { label: "Mobile apps", href: "#services" },
-      ],
+      links: services.list.map(({ name, slug }) => ({
+        label: name,
+        href: serviceHref(slug),
+      })),
     },
     {
       title: "Studio",
       links: [
-        { label: "Work", href: "#work" },
-        { label: "FAQ", href: "#faq" },
+        { label: "Work", href: "/#work" },
+        { label: "FAQ", href: "/#faq" },
         { label: "Get a quote", href: "#contact" },
         { label: "Blog", href: "#top" },
       ],
@@ -264,8 +240,10 @@ export const footer: {
     {
       title: "Legal",
       links: [
-        { label: "Privacy policy", href: "#top" },
-        { label: "Terms", href: "#top" },
+        { label: "Terms and Conditions", href: "/terms" },
+        { label: "Payments", href: "/terms#section-5" },
+        { label: "Refund Policy", href: "/refunds" },
+        { label: "Privacy Policy", href: "/privacy" },
       ],
     },
   ],
@@ -273,16 +251,21 @@ export const footer: {
     {
       title: "Follow",
       links: [
-        { label: "GitHub ↗", href: "#top" },
-        { label: "LinkedIn ↗", href: "#top" },
-        { label: "X ↗", href: "#top" },
+        {
+          label: "Instagram ↗",
+          href: "https://instagram.com/d2astudio.in",
+        },
       ],
     },
     {
       title: "Contact",
       links: [
-        { label: "[your email]", href: "#contact" },
-        { label: "[City, Country]" },
+        {
+          label: "business@d2astudio.in",
+          href: "mailto:business@d2astudio.in",
+        },
+        { label: "WhatsApp ↗", href: site.whatsappHref },
+        { label: "India" },
       ],
     },
   ],

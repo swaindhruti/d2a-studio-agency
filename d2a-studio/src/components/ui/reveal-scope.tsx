@@ -1,10 +1,9 @@
 "use client";
 
 import { type ReactNode, useRef } from "react";
-import { enterFooter, enterProjects } from "@/lib/entrances";
+import { enterFooter } from "@/lib/entrances";
 import { EASE, gsap, MEDIA, useGSAP } from "@/lib/gsap";
 import { ScrollTrigger } from "@/lib/scroll-trigger";
-import { buildStackWall } from "@/lib/stack-wall";
 
 const CLEAR = "transform,opacity,filter";
 
@@ -17,24 +16,6 @@ function onceInView(targets: Element[], play: (el: Element) => void) {
     once: true,
     onEnter: (batch) => batch.forEach(play),
   });
-}
-
-/** Draws a list's divider lines in, 70ms apart from top to bottom. */
-function drawRules(container: Element, firstDelay: number) {
-  const rules = gsap.utils.toArray<Element>(
-    container.querySelectorAll(".rule"),
-  );
-  gsap.set(rules, { scaleX: 0 });
-  onceInView([container], () =>
-    rules.forEach((rule, i) =>
-      gsap.to(rule, {
-        scaleX: 1,
-        duration: 1.2,
-        ease: EASE.swing,
-        delay: Math.max(0, firstDelay + i * 0.07),
-      }),
-    ),
-  );
 }
 
 /**
@@ -68,16 +49,6 @@ export function RevealScope({ children }: { children: ReactNode }) {
           }),
         );
 
-        all(".live-list").forEach((list) => {
-          enterProjects(gsap.utils.toArray(list.querySelectorAll(".live-row")));
-          // The list's top line and the first row's line start together
-          drawRules(list, -0.07);
-        });
-
-        all(".faq-list").forEach((list) => drawRules(list, 0.6));
-
-        const stopWalls = all(".tw-cloud").map(buildStackWall);
-
         all(".foot").forEach((foot) => {
           enterFooter(foot);
           const pauseOffscreen = ({ isActive }: ScrollTrigger) =>
@@ -90,8 +61,6 @@ export function RevealScope({ children }: { children: ReactNode }) {
             onRefresh: pauseOffscreen,
           });
         });
-
-        return () => stopWalls.forEach((stop) => stop());
       });
 
       document.fonts.ready.then(() => ScrollTrigger.refresh());

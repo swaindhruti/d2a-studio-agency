@@ -1,8 +1,8 @@
 import { UNITS } from "@/lib/service-shapes";
 
 const cream = "#FBF7F2";
-const ink = "#14122B";
-const paper = "#ECEBE7";
+/** The panel's own colour, to cut gaps into a picture (services.css) */
+const panel = "var(--base)";
 
 function WebApp() {
   return (
@@ -41,8 +41,8 @@ function MobileApp() {
 function Backend() {
   return (
     <g>
-      <rect x={-70} y={32} width={140} height={4} fill={paper} />
-      <rect x={-70} y={64} width={140} height={4} fill={paper} />
+      <rect x={-57.5} y={32} width={115} height={4} fill={panel} />
+      <rect x={-57.5} y={64} width={115} height={4} fill={panel} />
       {[17, 50, 83].map((y) => (
         <g key={y} fill={cream}>
           <circle cx={-44} cy={y} r={2} />
@@ -71,11 +71,11 @@ function Dashboard() {
       <path
         d="M-74 64 C-58 52 -50 50 -38 53 S-14 48 0 38 S24 34 38 30 S58 16 70 9"
         fill="none"
-        stroke={ink}
+        stroke={cream}
         strokeWidth={1.1}
         strokeLinecap="round"
       />
-      <circle cx={70} cy={9} r={2.6} fill={ink} />
+      <circle cx={70} cy={9} r={2.6} fill={cream} />
     </g>
   );
 }
@@ -94,26 +94,26 @@ function Automation() {
       <path {...icon} d="M-61 40 L-67 52 H-57 L-63 61" />
       <path {...icon} d="M8 44 A10 10 0 1 0 10 51 M8.6 37.5 V44.4 H1.8" />
       <path {...icon} d="M55 51 L60 56 L70 44" />
-      <circle className="sv-pulse" cy={50} r={2.2} fill={ink} />
+      <circle className="sv-pulse" cy={50} r={2.2} fill={cream} />
     </g>
   );
 }
 
-/** Line drawings that turn each shape into a picture. Same order as services. */
-export function ServiceDrawings() {
-  const drawings = [WebApp, MobileApp, Backend, null, Dashboard, Automation];
+/** In the same order as the services in content/site.ts */
+const drawings = [WebApp, MobileApp, Backend, null, Dashboard, Automation];
+
+/** Line drawing that turns a service's bars into a picture. */
+export function ServiceDrawing({ index }: { index: number }) {
+  const Drawing = drawings[index];
+  if (!Drawing) return null;
 
   return (
     <svg
-      className="sv-drawings"
+      className="sv-drawing"
       viewBox={`${-UNITS.width / 2} 0 ${UNITS.width} ${UNITS.height}`}
       aria-hidden="true"
     >
-      {drawings.map((Drawing, i) => (
-        <g key={i} className="sv-drawing">
-          {Drawing && <Drawing />}
-        </g>
-      ))}
+      <Drawing />
     </svg>
   );
 }

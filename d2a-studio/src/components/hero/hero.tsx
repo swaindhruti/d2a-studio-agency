@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { BrandsDoor } from "@/components/hero/brands-door";
 import { HeroBackdrop } from "@/components/hero/hero-backdrop";
 import { HeroMotion } from "@/components/hero/hero-motion";
@@ -44,20 +43,10 @@ function Nav() {
             {link.label}
           </a>
         ))}
-        <BrandsLink className={`${NAV_LINK} inline-flex items-center gap-2`}>
-          <span className="nav-strips max-[23rem]:hidden" aria-hidden="true">
-            {[0.55, 1, 0.75].map((height, i) => (
-              <span
-                key={i}
-                style={{ "--h": height, "--i": i } as CSSProperties}
-              />
-            ))}
-          </span>
-          {brands.navLabel}
-        </BrandsLink>
+        <BrandsLink className={NAV_LINK}>{brands.navLabel}</BrandsLink>
       </div>
       <a
-        href="#contact"
+        href={site.bookHref}
         className="lg lg-white h-book inline-flex min-h-[2.875rem] items-center gap-2 rounded-[10px] pr-[1.125rem] pl-4 text-[0.875rem] font-medium lg:justify-self-end"
       >
         <PhoneIcon size={15} />

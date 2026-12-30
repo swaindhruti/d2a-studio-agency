@@ -4,8 +4,9 @@
 @import "../styles/services.css" layer(components);
 @import "../styles/work.css" layer(components);
 @import "../styles/case-study.css" layer(components);
-@import "../styles/stack.css" layer(components);
 @import "../styles/faq.css" layer(components);
+@import "../styles/service-page.css" layer(components);
+@import "../styles/legal.css" layer(components);
 @import "../styles/footer.css" layer(components);
 @import "../styles/brands.css" layer(components);
 

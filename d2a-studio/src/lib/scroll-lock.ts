@@ -1,10 +1,13 @@
-/** Stops the page scrolling. Returns a function that restores it. */
+/**
+ * Stops the page scrolling. Returns a function that restores it. Only <html>
+ * is locked: with <body> as well, screens that stick would come loose.
+ */
 export function lockScroll(): () => void {
-  const targets = [document.documentElement, document.body];
-  const previous = targets.map((el) => el.style.overflow);
-  targets.forEach((el) => (el.style.overflow = "hidden"));
+  const { style } = document.documentElement;
+  const previous = style.overflow;
+  style.overflow = "hidden";
 
   return () => {
-    targets.forEach((el, i) => (el.style.overflow = previous[i]));
+    style.overflow = previous;
   };
 }

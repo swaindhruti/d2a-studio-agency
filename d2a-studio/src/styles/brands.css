@@ -1,4 +1,4 @@
-/* The way to the other studio (brands.d2astudio.in): the door in the hero, the
+/* The way to the other studio (d2astudio.in): the door in the hero, the
    navbar link, the footer wordmark, and the curtain that covers the page on
    the way out. Its strips are orchid, light enough for ink text. */
 .bs-strip,
@@ -146,34 +146,6 @@
   animation-play-state: paused;
 }
 
-/* Navbar link: three small strips that play when it's hovered */
-.nav-strips {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 0.75rem;
-}
-.nav-strips span {
-  width: 3px;
-  height: 100%;
-  border-radius: 1px;
-  background: linear-gradient(180deg, #fbe4ee, #f2b6d0);
-  transform: scaleY(var(--h));
-  transform-origin: 50% 100%;
-}
-.navlink:is(:hover, :focus-visible) .nav-strips span {
-  animation: nav-strip 0.45s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.17s);
-}
-@keyframes nav-strip {
-  from {
-    transform: scaleY(0.3);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
 /* Footer wordmark */
 .wm {
   position: relative;
@@ -296,8 +268,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .door-wave,
-  .navlink:is(:hover, :focus-visible) .nav-strips span {
+  .door-wave {
     animation: none;
   }
   .door-panel .bs-strip,

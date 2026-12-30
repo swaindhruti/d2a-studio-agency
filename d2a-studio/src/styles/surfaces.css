@@ -13,7 +13,8 @@
   position: fixed;
   inset: 0;
   z-index: 0;
-  mix-blend-mode: multiply;
+  /* Looks the same as multiplying on this paper, without the cost of blending
+     the whole screen on every frame */
   opacity: 0.05;
   will-change: transform;
   transform: translateZ(0);
@@ -228,20 +229,4 @@ a.lg-ink:hover {
   .click-cursor {
     display: none;
   }
-}
-
-/* Divider lines that draw in from the left */
-.rule {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: #e2dfd8;
-  transform-origin: 0 50%;
-}
-.rule-top {
-  top: 0;
-}
-.rule-bottom {
-  bottom: 0;
 }

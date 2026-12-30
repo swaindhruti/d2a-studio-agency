@@ -26,6 +26,13 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: { card: "summary_large_image" },
+  // Lets search results and AI answers quote the text and show large images
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+  },
 };
 
 export const viewport: Viewport = {

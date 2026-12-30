@@ -11,4 +11,10 @@ const oncePerSession =
     ? ""
     : `&&!sessionStorage.getItem("${INTRO_STORAGE_KEY}")`;
 
-export const INTRO_SCRIPT = `try{if(location.pathname==="/"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches${oncePerSession})document.documentElement.dataset.intro="play"}catch(e){}`;
+/**
+ * On a project's own page: hides the text over the image (case-study.css) until
+ * its entrance starts. If React takes too long, the text just shows.
+ */
+const CASE_STUDY = `if(location.pathname.startsWith("/work/")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement.dataset;d.case="wait";setTimeout(function(){if(d.case)d.case="shown"},4000)}`;
+
+export const INTRO_SCRIPT = `try{if(location.pathname==="/"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches${oncePerSession})document.documentElement.dataset.intro="play";${CASE_STUDY}}catch(e){}`;

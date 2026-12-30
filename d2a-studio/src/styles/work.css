@@ -1,93 +1,270 @@
-.live-list {
+/* Selected work: a statement, then the projects, one full screen each. They
+   follow each other; further down, the ones that take turns on one screen. */
+.wk {
   position: relative;
-  width: 100%;
-  cursor: none;
+  --base: var(--color-paper);
+  --p1: #8a5aa8;
+  --p2: #f59ab5;
+  --p4: #f9c9a0;
 }
-.live-row {
+.wk-stage {
   position: relative;
+  overflow: hidden;
+}
+.wk-statement {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: clamp(0.375rem, 1vh, 0.75rem);
-  padding: clamp(1rem, 2.6vh, 1.75rem) 0;
-  color: #14122b;
-  cursor: none;
-}
-.live-row:hover {
-  color: #14122b;
-}
-.live-name {
-  font-size: clamp(2rem, min(5.6vw, 8vh), 5.5rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  transition: color 0.35s;
-}
-/* Hides the name below its line, but not its descenders */
-.live-name {
-  clip-path: inset(-0.1em -1em -0.2em);
-}
-.live-name-in {
-  display: inline-block;
-}
-.live-strips {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  pointer-events: none;
-}
-.live-strips > span {
-  flex: 1 1 0;
-  margin-inline: -0.5px;
-  --rib: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.06) 22%,
-    rgba(255, 255, 255, 0) 45%,
-    rgba(0, 0, 0, 0.1) 78%,
-    rgba(0, 0, 0, 0.26) 100%
-  );
-  background-size:
-    100% 100%,
-    100% 190%;
-  transform: scaleY(0);
-}
-.live-desc {
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  color: #5b5870;
-  opacity: 0;
-  transform: translateY(-6px);
-  transition:
-    opacity 0.35s ease,
-    transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
-}
-.live-row:hover .live-desc,
-.live-row:focus-visible .live-desc {
-  opacity: 1;
-  transform: none;
-}
-.live-list:hover .live-name {
-  color: #c9c6d2;
-}
-.live-list .live-row:hover .live-name,
-.live-row:focus-visible .live-name {
-  color: #14122b;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 6rem var(--gutter);
+  background: var(--color-paper);
 }
 
-@media (hover: none) {
-  .live-list,
-  .live-row {
-    cursor: pointer;
+/* Slides over the last service (services.css leaves the room) */
+@media (prefers-reduced-motion: no-preference) {
+  .wk {
+    margin-top: -100vh;
   }
-  .live-desc {
-    opacity: 1;
-    transform: none;
+}
+
+/* --top, --warm, --mid, --base and --cool are the project's own colours */
+.wk-project {
+  position: relative;
+  /* Keeps all of it under the strips */
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #fbf7f2;
+  background: linear-gradient(180deg, var(--mid) 0%, var(--base) 70%);
+}
+.wk-picture,
+.wk-picture img,
+.wk-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wk-picture img {
+  object-fit: cover;
+}
+/* Keeps the text readable on any picture */
+.wk-scrim {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--base) 94%, transparent) 0%,
+    color-mix(in srgb, var(--base) 84%, transparent) 24%,
+    color-mix(in srgb, var(--base) 45%, transparent) 46%,
+    transparent 72%
+  );
+}
+.wk-text {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 6rem var(--gutter) clamp(1.75rem, 5.5vh, 3.5rem);
+}
+.wk-name {
+  font-size: clamp(3.75rem, min(11vw, 25vh), 15rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  /* Lines the first letter up with the text below */
+  margin-left: -0.05em;
+}
+.wk-link,
+.wk-link:hover {
+  color: inherit;
+}
+/* The link covers its whole screen */
+.wk-link::after {
+  content: "";
+  position: absolute;
+  inset: -100vh -100vw 0;
+}
+.wk-link:focus-visible {
+  outline: none;
+}
+.wk-project:has(.wk-link:focus-visible) .wk-open {
+  outline: 2px solid #fbf7f2;
+  outline-offset: 3px;
+}
+.wk-about {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) auto;
+  gap: 1rem clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  margin-top: clamp(1rem, 3vh, 2rem);
+  padding-top: clamp(1rem, 3vh, 1.75rem);
+  border-top: 1px solid rgba(251, 247, 242, 0.3);
+}
+.wk-kind {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.wk-kind span {
+  display: block;
+  color: rgba(251, 247, 242, 0.78);
+}
+.wk-summary {
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.wk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+.wk-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.125rem;
+  padding: 0 1.375rem;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  /* Blurring what's behind a solid button costs a lot while scrolling */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+.wk-open > span {
+  transition: transform 0.45s var(--ease-settle);
+}
+.wk-project:has(.wk-link:hover) .wk-open > span {
+  transform: translateX(0.25rem);
+}
+.wk-live,
+.wk-live:hover {
+  color: #fbf7f2;
+}
+.wk-live {
+  /* Above the link that covers the screen */
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(251, 247, 242, 0.5);
+  text-underline-offset: 0.3em;
+}
+.wk-live:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The "Click" pill shows only where a click opens a project */
+.wk-stage > .click-cursor {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.wk-stage:has(.wk-link:hover) > .click-cursor {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .wk-link {
+    cursor: none;
+  }
+}
+
+.wk-strips {
+  display: none;
+}
+.wk-strips > span {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.05) 22%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(0, 0, 0, 0.08) 78%,
+      rgba(0, 0, 0, 0.22) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--top),
+      var(--warm) 26%,
+      var(--top) 42%,
+      var(--mid) 60%,
+      var(--base) 80%,
+      var(--cool)
+    );
+  background-size:
+    100% 100%,
+    100% 180%;
+  transform: translateY(101%);
+}
+
+/* The projects take turns on one screen. Keep this the same as STAGE_MEDIA in
+   lib/project-stage.ts. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .wk-track {
+    /* One screen to see, --scroll to go through the projects, and one more for
+       the next section to slide over the last of them */
+    height: calc(100vh * (2 + var(--scroll)));
+  }
+  .wk-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .wk-statement,
+  .wk-project {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
+  .wk-project {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wk-text {
+    /* 100vh reaches behind the address bar on phones */
+    margin-bottom: calc(100vh - 100svh);
+  }
+  .wk-strips {
+    display: flex;
+    inset: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .wk-scrim {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--base) 96%, transparent) 0%,
+      color-mix(in srgb, var(--base) 88%, transparent) 40%,
+      color-mix(in srgb, var(--base) 45%, transparent) 60%,
+      transparent 80%
+    );
+  }
+  .wk-about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .wk-kind,
+  .wk-summary {
+    font-size: 1rem;
+  }
+  .wk-kind {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .live-name,
-  .live-desc {
+  .wk-open > span {
     transition: none;
   }
 }

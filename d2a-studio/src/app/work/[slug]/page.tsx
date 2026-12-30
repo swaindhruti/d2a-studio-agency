@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyPage } from "@/components/case-study/case-study-page";
-import { projectHref, projects } from "@/content/projects";
+import { JsonLd } from "@/components/ui/json-ld";
+import { projectHref, projects, projectTitle } from "@/content/projects";
+import { shareImage } from "@/lib/project-images";
+import { projectSchema } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -20,22 +23,32 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: project.name,
+    title: projectTitle(project),
     description: project.summary,
     alternates: { canonical: projectHref(slug) },
     openGraph: {
-      title: project.name,
+      title: projectTitle(project),
       description: project.summary,
       url: projectHref(slug),
-      // Setting openGraph here drops the image inherited from the home page
-      images: "/opengraph-image.png",
+      images: {
+        url: shareImage(slug),
+        width: 1200,
+        height: 630,
+        alt: project.alt.home,
+      },
     },
   };
 }
 
 export default async function Page({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  if (!findProject(slug)) notFound();
+  const project = findProject(slug);
+  if (!project) notFound();
 
-  return <CaseStudyPage slug={slug} />;
+  return (
+    <>
+      <JsonLd data={projectSchema(project)} />
+      <CaseStudyPage slug={slug} />
+    </>
+  );
 }

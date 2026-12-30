@@ -1,4 +1,7 @@
 .hero {
+  position: relative;
+  /* Keeps its layers together, below whatever slides over it */
+  isolation: isolate;
   min-height: clamp(38.75rem, 100vh, 75rem);
   min-height: clamp(38.75rem, 100svh, 75rem);
   background: #2a2a2e;
@@ -197,11 +200,17 @@
 .line {
   display: block;
   overflow: hidden;
-  padding: 0 0.08em 0.1em 0;
+  /* Room for the tails of letters like y and p, taken back by the margin */
+  padding: 0 0.08em 0.24em 0;
+  margin-bottom: -0.14em;
 }
+/* A window onto one word of the column. Each row is taller than any letter, so
+   no tail hangs into the next one; the margins keep the line's own height. */
 .rot {
+  --row: 1.36em;
   display: block;
-  height: 1.04em;
+  height: var(--row);
+  margin-block: calc((1.04em - var(--row)) / 2);
   overflow: hidden;
 }
 .rot-col {
@@ -210,8 +219,8 @@
 }
 .rot-col > span {
   display: block;
-  height: 1.04em;
-  line-height: 1.04em;
+  height: var(--row);
+  line-height: var(--row);
   white-space: nowrap;
 }
 
@@ -272,7 +281,7 @@
 }
 [data-intro="play"] .il-text,
 [data-intro="play"] .h-line {
-  transform: translateY(110%);
+  transform: translateY(135%);
 }
 [data-intro="play"]
   :is(.h-ribs, .h-blobs, .hero-shade, .il-eye, .logo, .h-door, .h-pill, .h-book, .h-copy, .h-buttons) {

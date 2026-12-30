@@ -1,6 +1,11 @@
-import { ServiceDrawings } from "@/components/services/service-drawings";
+import type { CSSProperties } from "react";
+import { ServiceDrawing } from "@/components/services/service-drawings";
 import { ServicesMotion } from "@/components/services/services-motion";
-import { services } from "@/content/site";
+import { Letters } from "@/components/ui/letters";
+import { Statement } from "@/components/ui/statement";
+import { Strips } from "@/components/ui/strips";
+import { servicePages } from "@/content/services";
+import { serviceHref, services, site } from "@/content/site";
 import { BAR_COUNT } from "@/lib/service-shapes";
 
 /** How far each bar's gradient is shifted, so the colour ripples like the hero */
@@ -9,67 +14,72 @@ const shifts = Array.from({ length: BAR_COUNT }, (_, i) =>
 );
 
 /**
- * Services. The hero's strips return as one thin line across the screen, then
- * rearrange into a picture of each service while the page scrolls.
+ * Services: a statement, then one full screen per service. Every screen stays
+ * put while the next one slides over it (services.css); lib code only adds the
+ * finishing touches, so all of it is there without JavaScript.
  */
 export function Services() {
   return (
-    <ServicesMotion
-      names={services.list.map((service) => service.name)}
-      heading={
-        <h2 className="reveal px-(--gutter) text-center text-[clamp(1.375rem,min(2.8vw,4.4vh),2.5rem)] leading-[1.15] font-normal tracking-[-0.03em]">
-          {services.heading}
-        </h2>
-      }
-      stage={
-        <>
-          {shifts.map((shift, i) => (
-            <div key={i} className="sv-col">
-              <div className="sv-bar">
-                <div
-                  className="sv-wave"
-                  style={{ backgroundPosition: `0 0, 0 ${shift}%` }}
-                />
+    <ServicesMotion>
+      <div className="sv-intro">
+        <Strips className="sv-edge" />
+        <Statement text={services.heading} />
+      </div>
+
+      <div className="sv-panels">
+        {servicePages.map((service, i) => (
+          <div key={service.slug} className="contents">
+            {/* Marks where the panel belongs, even while the panel is stuck */}
+            <div className="sv-mark" />
+            <article className="sv-panel" data-service={service.slug}>
+              <Strips className="sv-edge" />
+              <div className="sv-face">
+                <Strips className="sv-back" />
+                <div className="sv-in">
+                  <div className="sv-stage" aria-hidden="true">
+                    {shifts.map((shift, bar) => (
+                      <div key={bar} className="sv-bar">
+                        <div
+                          className="sv-wave"
+                          style={
+                            {
+                              backgroundPosition: `0 0, 0 ${shift}%`,
+                            } as CSSProperties
+                          }
+                        />
+                      </div>
+                    ))}
+                    <ServiceDrawing index={i} />
+                  </div>
+
+                  <div className="sv-copy">
+                    <h3 className="sv-name">
+                      <Letters text={service.name} />
+                    </h3>
+                    <p className="sv-desc sv-line">{service.description}</p>
+                    <ul className="sv-items">
+                      {service.items.map((item) => (
+                        <li key={item} className="sv-line">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="sv-actions sv-line">
+                      <a href={site.bookHref} className="lg lg-white sv-cta">
+                        {services.cta} <span aria-hidden="true">→</span>
+                      </a>
+                      <a href={serviceHref(service.slug)} className="sv-more">
+                        {service.heading} <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div className="sv-shade" aria-hidden="true" />
               </div>
-            </div>
-          ))}
-          <ServiceDrawings />
-        </>
-      }
-      cta={
-        <a
-          href="#contact"
-          className="lg lg-ink inline-flex min-h-[3.125rem] items-center gap-2.5 rounded-[10px] px-[1.375rem] text-[0.9375rem] font-medium"
-        >
-          {services.cta} <span aria-hidden="true">→</span>
-        </a>
-      }
-      details={services.list.map((service) => ({
-        intro: (
-          <>
-            <h3 className="sv-name">
-              <span className="sv-name-in">{service.name}</span>
-            </h3>
-            <p className="sv-line max-w-[34rem] text-[1.0625rem] leading-[1.55] text-muted">
-              {service.description}
-            </p>
-          </>
-        ),
-        items: (
-          <>
-            <p className="eyebrow sv-line pb-2.5 text-muted">
-              {services.itemsLabel}
-            </p>
-            <ul className="sv-items">
-              {service.items.map((item) => (
-                <li key={item} className="sv-line sv-item">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </>
-        ),
-      }))}
-    />
+            </article>
+          </div>
+        ))}
+      </div>
+    </ServicesMotion>
   );
 }

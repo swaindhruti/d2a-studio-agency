@@ -13,6 +13,10 @@
   margin-inline: -0.5px;
   overflow: hidden;
 }
+.foot-sunset {
+  position: absolute;
+  inset: 0;
+}
 .foot-wave {
   position: absolute;
   inset: -14% 0;
@@ -48,6 +52,39 @@
     rgba(255, 255, 255, 0) 45%,
     rgba(0, 0, 0, 0.1) 78%,
     rgba(0, 0, 0, 0.3) 100%
+  );
+}
+/* The strips that run ahead of it on the home page. They line up with the ones
+   in the footer, and are lit by the same sunset. */
+.foot-rising {
+  position: relative;
+}
+.foot-rising .foot-strip {
+  background: #1c1a47;
+}
+.foot-edge > span {
+  flex: 1 1 0;
+  min-width: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.144) 0%,
+      rgba(255, 255, 255, 0.036) 22%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(0, 0, 0, 0.06) 78%,
+      rgba(0, 0, 0, 0.18) 100%
+    ),
+    #1c1a47;
+}
+.foot-edge > span::before {
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #fad2a8 0%,
+    #f6a774 10%,
+    #e8605e 30%,
+    #7a3c6a 58%,
+    transparent 100%
   );
 }
 /* A warm light that drifts along the bottom */
